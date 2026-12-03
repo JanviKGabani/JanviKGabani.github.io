@@ -577,6 +577,22 @@ footer{padding-block:34px calc(34px + env(safe-area-inset-bottom,0px));border-to
 // `thumb` picks the card's header illustration: "bars", "curve", "scatter", "wave" or "nodes".
 const PROJECTS = [
   {
+    title: "Measuring Pilot Impact in Customer Care",
+    categories: ["Data Analysis"], thumb: "curve",
+    summary: "A/B testing, CUPED, difference-in-differences and synthetic control, graded against a known true effect on a simulated contact-center network, then checked against three published studies.",
+    metrics: ["DiD error 0.36 sec", "CUPED: 64% narrower CI", "3 studies replicated"],
+    tags: ["Python", "SQL", "DuckDB", "Statsmodels", "Causal Inference", "A/B Testing", "Streamlit"],
+    details: [
+      "Simulated 40 reservations contact centers over 52 weeks (1,641 agents, 81,041 agent-weeks) with a pilot at 10 centers and a built-in 5% cut in average handle time, so every method could be graded against the true effect of −34.22 sec.",
+      "A/B test on 200 agents estimated −33.00 sec (95% CI −52.27 to −13.74). Adding CUPED on each agent's pre-period handle time cut variance by 87% and the agents needed for 80% power from 81 to 12 per arm.",
+      "Difference-in-differences with center and week fixed effects and center-clustered standard errors estimated −34.58 sec against the true −34.22. An event study, a pre-trend test (p = 0.43) and placebo launch dates checked the parallel-trends assumption. The naive post-launch comparison got the sign wrong (+53.94 sec).",
+      "Synthetic control for a single pilot center, with placebo inference (p = 0.032). Also showed where it breaks: mean error 42.7 sec for centers outside the comparison centers' range, vs 15.7 sec inside it.",
+      "Checked each method on public data against the published results: Card & Krueger (1994) minimum-wage DiD (+2.75 FTE; 13 of 15 Table 3 estimates match), Abadie et al. (2010) California Prop 99 synthetic control (donor weights within 0.004, placebo p = 1/39), and the Cookie Cats mobile-game A/B test (7-day retention −0.82 pp, p = 0.0016).",
+      "Every reported number is written by the code; one Colab notebook reproduces the whole project, and a Streamlit dashboard includes an interactive power planner."
+    ],
+    code: "https://github.com/JanviKGabani/pilot-impact-measurement"
+  },
+  {
     title: "Auto Insurance Pure Premium Model & Premium Calculator",
     categories: ["Machine Learning", "Data Analysis", "Apps"], thumb: "bars",
     summary: "Poisson frequency × Gamma severity GLMs on 678,013 policies, with a PyMC hierarchical regional model and a live premium calculator.",
@@ -734,8 +750,8 @@ const EXPERIENCE = [
 
 const SKILLS = [
   { group: "Languages", items: ["Python","SQL (MySQL)","R","Java","JavaScript","C","MATLAB"] },
-  { group: "Machine Learning & Statistics", items: ["scikit-learn","PyTorch","TensorFlow","XGBoost","Hugging Face","NLTK","Statsmodels","SciPy","Pandas","NumPy","GLMs","PyMC","Mixed-effects models","Hypothesis testing"] },
-  { group: "Data & Visualization", items: ["Power BI","Tableau","Matplotlib","Streamlit","Gradio","Flask","REST APIs","Git/GitHub","Jupyter","Google Colab"] },
+  { group: "Machine Learning & Statistics", items: ["scikit-learn","PyTorch","TensorFlow","XGBoost","Hugging Face","NLTK","Statsmodels","SciPy","Pandas","NumPy","GLMs","PyMC","Mixed-effects models","Hypothesis testing","A/B testing","Causal inference (DiD, synthetic control)"] },
+  { group: "Data & Visualization", items: ["Power BI","Tableau","Matplotlib","Streamlit","Gradio","Flask","DuckDB","REST APIs","Git/GitHub","Jupyter","Google Colab"] },
   { group: "Design & Productivity", items: ["Figma","Microsoft 365 Copilot","ChatGPT","Claude (prompt engineering)"] },
   { group: "Domain Areas", items: ["Satellite/GNSS data analysis","Signal processing","NLP","Predictive modeling","Insurance pricing","Cheminformatics","Health data"] },
   { group: "Soft Skills", items: ["Teamwork","Time management","Analytical thinking","Working well under pressure"] }
