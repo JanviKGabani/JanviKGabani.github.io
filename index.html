@@ -581,12 +581,12 @@ const PROJECTS = [
     categories: ["NLP", "Data Analysis", "Apps"], thumb: "nodes",
     summary: "Plain-English questions about infusion operations, answered by an LLM with read-only SQL over a dbt semantic layer and graded by a 50-question evaluation harness. Synthetic data.",
     metrics: ["50-question eval set", "31 data-quality checks", "10 defined metrics"],
-    tags: ["Python", "SQL", "DuckDB", "dbt", "Claude API", "sqlglot", "LLM Evaluation", "Streamlit"],
+    tags: ["Python", "SQL", "DuckDB", "dbt", "LLM API", "sqlglot", "LLM Evaluation", "Streamlit"],
     details: [
       "Synthetic data only: 10,128 Synthea patients plus a seeded simulation of 6 infusion clinics, 7,763 appointments and 19,587 pharmacy orders, with known data-quality problems injected on purpose.",
       "A data-readiness review of 31 rule checks found every injected problem (5 issue types, 1,000 rows, 100% recall and precision against the injection log) and two that were not injected: a UTC vs local-time mismatch and pre-made pharmacy orders that would distort turnaround.",
       "A dbt project cleans the data and defines 10 operational metrics (no-show rate, infusion wait, chair utilization, pharmacy turnaround and more), each with a written definition, formula and synonyms that are fed to the model.",
-      "Claude writes the SQL through structured outputs; sqlglot guardrails allow only a single SELECT on the documented tables and add a row limit, the connection is read-only, and a failed query gets one automatic correction. Answers are flagged for review on retries, undefined terms, wide joins or empty results.",
+      "The model writes the SQL through structured outputs; sqlglot guardrails allow only a single SELECT on the documented tables and add a row limit, the connection is read-only, and a failed query gets one automatic correction. Answers are flagged for review on retries, undefined terms, wide joins or empty results.",
       "The evaluation harness runs 50 hand-checked questions (lookups, aggregations, time filters, joins, ambiguous terms and unanswerable questions) with and without the metric definitions, compares results by value, and categorizes failures. An oracle run of the golden SQL through the real pipeline scores 50/50, which checks the test set itself.",
       "The live demo shows labeled reference answers (the test set's hand-checked SQL run on the data) when no API key is set; the app, README and evaluation page report accuracy only from saved run files."
     ],
@@ -789,9 +789,9 @@ const EXPERIENCE = [
 
 const SKILLS = [
   { group: "Languages", items: ["Python","SQL (MySQL)","R","Java","JavaScript","C","MATLAB"] },
-  { group: "Machine Learning & Statistics", items: ["scikit-learn","PyTorch","TensorFlow","XGBoost","Gradient boosting","Hugging Face","CLIP","MediaPipe","RDKit","ONNX","NLTK","Statsmodels","SciPy","Pandas","NumPy","GLMs","PyMC","Mixed-effects models","Hypothesis testing","A/B testing","Causal inference (DiD, synthetic control)","Logistic regression","LLM apps (Claude API)","Text-to-SQL","LLM evaluation"] },
+  { group: "Machine Learning & Statistics", items: ["scikit-learn","PyTorch","TensorFlow","XGBoost","Gradient boosting","Hugging Face","CLIP","MediaPipe","RDKit","ONNX","NLTK","Statsmodels","SciPy","Pandas","NumPy","GLMs","PyMC","Mixed-effects models","Hypothesis testing","A/B testing","Causal inference (DiD, synthetic control)","Logistic regression","LLM apps","Text-to-SQL","LLM evaluation"] },
   { group: "Data & Visualization", items: ["Power BI","Tableau","Matplotlib","Streamlit","Gradio","Flask","DuckDB","SQLite","sqlglot","dbt","Semantic layers","Data quality checks","tidyverse","ggplot2","pROC","baseballr (MLB Stats API)","Plotly","pytest","REST APIs","BeautifulSoup (web scraping)","yfinance","Git/GitHub","Jupyter","Google Colab"] },
-  { group: "Design & Productivity", items: ["Figma","Microsoft 365 Copilot","ChatGPT","Claude (prompt engineering)"] },
+  { group: "Design & Productivity", items: ["Figma","Microsoft 365 Copilot","ChatGPT"] },
   { group: "Domain Areas", items: ["Satellite/GNSS data analysis","Signal processing","Audio processing","Computer vision","NLP","Predictive modeling","Insurance pricing","Cheminformatics","Health data","Healthcare operations analytics","Sports analytics"] },
   { group: "Soft Skills", items: ["Teamwork","Time management","Analytical thinking","Working well under pressure"] }
 ];
