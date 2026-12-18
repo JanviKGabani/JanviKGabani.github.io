@@ -611,6 +611,22 @@ const PROJECTS = [
     code: "https://github.com/JanviKGabani/pilot-impact-measurement"
   },
   {
+    title: "MLB Home-Field Advantage: Ballpark, Day/Night & Home/Away",
+    categories: ["Data Analysis", "Machine Learning"], thumb: "scatter",
+    summary: "Logistic regression on 12,148 MLB games (2021–2025) testing whether home field, ballpark and day vs night predict wins beyond each team's past performance, trained on 2021–24 and tested on the 2025 season. My part of a DS5110 team project.",
+    metrics: ["12,148 games", "Home teams win 53.1%", "Coors Field: +17.7 pt home edge"],
+    tags: ["R", "tidyverse", "ggplot2", "Logistic regression", "pROC", "Hypothesis testing"],
+    details: [
+      "My part of a 5-person DS5110 team project at Northeastern: the home/away, day/night and ballpark analysis for the team-performance question.",
+      "Pulled every regular-season game from the MLB Stats API with baseballr and built each team's win %, runs scored and runs allowed from games played before each date only, so the model never sees the result.",
+      "Each game has two rows (one per team) and exactly one win, so anything both teams share, like the venue or day/night, has a 50% win rate by construction. I modeled these as interactions with a symmetric home indicator (+1 home, −1 away).",
+      "Home teams won 53.1% of games (p = 5e-12) and were above 50% in every season. Day vs night made no difference (53.5% vs 52.9%, p = 0.58).",
+      "On the held-out 2025 season, the environmental factors improved log loss from 0.6849 to 0.6811 and accuracy from 55.2% to 56.7%. Past team performance did most of the work.",
+      "Venue deep dive: compared each team's home win % with its own away win % to remove team quality. Only Coors Field shows a clear park effect (+17.7 pts, p = 1e-7). For the other parks the differences are mostly noise (heterogeneity test p = 0.11, and park edges don't repeat between 2021–22 and 2024–25, r = 0.27)."
+    ],
+    code: "https://github.com/JanviKGabani/mlb-home-field-advantage"
+  },
+  {
     title: "Auto Insurance Pure Premium Model & Premium Calculator",
     categories: ["Machine Learning", "Data Analysis", "Apps"], thumb: "bars",
     summary: "Poisson frequency × Gamma severity GLMs on 678,013 policies, with a PyMC hierarchical regional model and a live premium calculator.",
@@ -773,10 +789,10 @@ const EXPERIENCE = [
 
 const SKILLS = [
   { group: "Languages", items: ["Python","SQL (MySQL)","R","Java","JavaScript","C","MATLAB"] },
-  { group: "Machine Learning & Statistics", items: ["scikit-learn","PyTorch","TensorFlow","XGBoost","Gradient boosting","Hugging Face","CLIP","MediaPipe","RDKit","ONNX","NLTK","Statsmodels","SciPy","Pandas","NumPy","GLMs","PyMC","Mixed-effects models","Hypothesis testing","A/B testing","Causal inference (DiD, synthetic control)","LLM apps (Claude API)","Text-to-SQL","LLM evaluation"] },
-  { group: "Data & Visualization", items: ["Power BI","Tableau","Matplotlib","Streamlit","Gradio","Flask","DuckDB","SQLite","sqlglot","dbt","Semantic layers","Data quality checks","Plotly","pytest","REST APIs","BeautifulSoup (web scraping)","yfinance","Git/GitHub","Jupyter","Google Colab"] },
+  { group: "Machine Learning & Statistics", items: ["scikit-learn","PyTorch","TensorFlow","XGBoost","Gradient boosting","Hugging Face","CLIP","MediaPipe","RDKit","ONNX","NLTK","Statsmodels","SciPy","Pandas","NumPy","GLMs","PyMC","Mixed-effects models","Hypothesis testing","A/B testing","Causal inference (DiD, synthetic control)","Logistic regression","LLM apps (Claude API)","Text-to-SQL","LLM evaluation"] },
+  { group: "Data & Visualization", items: ["Power BI","Tableau","Matplotlib","Streamlit","Gradio","Flask","DuckDB","SQLite","sqlglot","dbt","Semantic layers","Data quality checks","tidyverse","ggplot2","pROC","baseballr (MLB Stats API)","Plotly","pytest","REST APIs","BeautifulSoup (web scraping)","yfinance","Git/GitHub","Jupyter","Google Colab"] },
   { group: "Design & Productivity", items: ["Figma","Microsoft 365 Copilot","ChatGPT","Claude (prompt engineering)"] },
-  { group: "Domain Areas", items: ["Satellite/GNSS data analysis","Signal processing","Audio processing","Computer vision","NLP","Predictive modeling","Insurance pricing","Cheminformatics","Health data","Healthcare operations analytics"] },
+  { group: "Domain Areas", items: ["Satellite/GNSS data analysis","Signal processing","Audio processing","Computer vision","NLP","Predictive modeling","Insurance pricing","Cheminformatics","Health data","Healthcare operations analytics","Sports analytics"] },
   { group: "Soft Skills", items: ["Teamwork","Time management","Analytical thinking","Working well under pressure"] }
 ];
 
